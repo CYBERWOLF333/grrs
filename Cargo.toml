@@ -1,0 +1,20 @@
+[package]
+name = "grrs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"          # NEW: edition 2024 needs this; without it, users on older toolchains get confusing errors
+authors = ["XUL <ademolamofeoluwa483@gmail.com>"]
+license = "MIT OR Apache-2.0"
+description = "A tool to search files"
+readme = "README.md"
+homepage = "https://github.com/YOUR_USERNAME/grrs"     # ← replace "you"!
+repository = "https://github.com/YOUR_USERNAME/grrs"   # ← replace "you"!
+keywords = ["cli", "search", "demo"]
+categories = ["command-line-utilities"]
+
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.0", features = ["derive"] }
+env_logger = "0.11.12"
+log = "0.4.35"
