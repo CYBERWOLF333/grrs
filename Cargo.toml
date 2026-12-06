@@ -7,8 +7,8 @@ authors = ["XUL <ademolamofeoluwa483@gmail.com>"]
 license = "MIT OR Apache-2.0"
 description = "A tool to search files"
 readme = "README.md"
-homepage = "https://github.com/YOUR_USERNAME/grrs"     # ← replace "you"!
-repository = "https://github.com/YOUR_USERNAME/grrs"   # ← replace "you"!
+homepage = "https://github.com/CYBERWOLF333/grrs"     # ← replace "you"!
+repository = "https://github.com/CYBERWOLF333/grrs"   # ← replace "you"!
 keywords = ["cli", "search", "demo"]
 categories = ["command-line-utilities"]
 
@@ -18,3 +18,8 @@ anyhow = "1.0.105"
 clap = { version = "4.0", features = ["derive"] }
 env_logger = "0.11.12"
 log = "0.4.35"
+
+
+[lib]
+name = "grrs"
+path = "src/lib.rs"
