@@ -1,100 +1,104 @@
-# grrs
+If `cargo publish --dry-run` now runs clean, the real `cargo publish` is the only step left. Version 0.1.0 can't be edited once it's uploaded, so check four things first, all based on your last screenshot and test output.
 
-A tiny grep clone written in Rust — searches a file and prints the lines that
-contain a given pattern.
+1. **License files.** My hidden-extension guess was wrong. Your screenshot shows `README.md`, `LICENSE-MIT`, `LICENSE-APACHE` and `tests` in the outer `Rust` folder, not inside `grrs`. Check that both license files are next to `Cargo.toml`, and if they're still outside, move them in:
+
+   ```powershell
+   Move-Item ..\LICENSE-MIT, ..\LICENSE-APACHE .
+   ```
+
+   I was also wrong earlier that publishing fails without them. Cargo doesn't check, so a passing dry run doesn't prove they're included. Make sure they hold the full license texts, not the three-line placeholders from one of my earlier messages.
+
+2. **Command name.** Your test output shows the binary is now called `xul_grrs`, so that is what people would type after installing. To keep the command as `grrs`, add this to `Cargo.toml`:
+
+   ```toml
+   [[bin]]
+   name = "grrs"
+   path = "src/main.rs"
+   ```
+
+3. **README.** In the screenshot it had lost its headings and code fences, because my earlier version nested code blocks inside a code block, which doesn't copy cleanly. It also ended with my chat instructions and said `cargo install grrs`, which is someone else's crate. A clean replacement is below.
+
+4. **Token.** The crates.io token you pasted earlier is in this chat. Revoke it at crates.io/settings/tokens and create a new one. Then run `cargo login` with no argument and paste it at the prompt.
+
+Copy this whole block into `README.md`:
+
+````markdown
+# xul_grrs
+
+A small grep clone written in Rust. It installs a command called `grrs` that
+prints every line of a file that contains a given pattern.
 
 Built while working through the
 [Command Line Applications in Rust](https://rust-cli.github.io/book/) book.
 
-## Features
-
-- 🔍 **Fast substring search** — prints every line matching your pattern
-- 🚀 **Streaming I/O** — reads files line-by-line with a buffered reader,
-  so memory usage stays constant no matter how big the file is
-- 🧰 **Helpful error messages** — failures come with context
-  (e.g. `Could not open file 'missing.txt'`) thanks to
-  [anyhow](https://crates.io/crates/anyhow)
-- 📝 **Optional logging** — set `RUST_LOG=info` to see what it's doing
-- ✅ **Tested** — unit tests for the matching logic, integration tests for
-  the CLI itself
-
 ## Installation
 
-From [crates.io](https://crates.io):
+```sh
+cargo install xul_grrs
+```
 
-cargo install grrs
-Usage
+Or from source:
 
-Shell
+```sh
+git clone https://github.com/CYBERWOLF333/grrs
+cd grrs
+cargo install --path .
+```
 
+## Usage
+
+```sh
 grrs <PATTERN> <PATH>
+```
 
-Example
+Example:
 
-Shell
-
+```sh
 $ grrs hello test.txt
 hello world
 hello rust
+```
 
-If no lines match, nothing is printed.
+If no line matches, nothing is printed. If the file can't be opened, you get
+an error that names the file:
 
-If the file can't be opened, you get a clear error:
-
-Shell
-
-$ grrs hello missing.txt
+```text
 Error: Could not open file 'missing.txt'
 
 Caused by:
     The system cannot find the file specified. (os error 2)
+```
 
-Logging
+Logging is off by default. Turn it on with `RUST_LOG`:
 
-Logging is off by default. Enable it with RUST_LOG:
-
-Shell
-
+```sh
 # Linux / macOS
 RUST_LOG=info grrs hello test.txt
 
 # PowerShell
 $env:RUST_LOG="info"; grrs hello test.txt
+```
 
-Development
+## License
 
-Shell
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
+[MIT license](LICENSE-MIT), at your option.
+````
 
-cargo build                   # build
-cargo run -- hello test.txt   # build and run
-cargo test                    # run unit + integration tests
+If you skip step 2, replace `grrs` with `xul_grrs` wherever the README shows the command.
 
-Project layout
+Then run:
 
-    src/lib.rs — the find_matches search logic, generic over any BufRead
-    input and Write output, with unit tests
-    src/main.rs — CLI parsing with clap,
-    error handling, and wiring
-    tests/cli.rs — integration tests that run the compiled binary end-to-end
-    with assert_cmd
+```powershell
+git add .
+git commit -m "Add licenses, fix README and binary name"
+cargo package --list    # should include README.md and both LICENSE files
+git push
+cargo publish
+```
 
-License
+Separately, and not blocking the publish: `cargo test` ran only your one unit test. `tests\cli.rs` is also in the outer folder, so your integration tests aren't running. To hook them up:
 
-Licensed under either of
-
-    Apache License, Version 2.0
-    MIT license
-
-
-Only two things to do:
-
-1. Replace `YOUR_USERNAME` (one spot, in Installation) with your actual GitHub username.
-2. Make sure `LICENSE-MIT` and `LICENSE-APACHE` exist in the repo root — the README links to them, and `cargo publish` requires them since your `Cargo.toml` declares `MIT OR Apache-2.0`.
-
-I left out the `cargo install grrs` crates.io line since you haven't published yet — after `cargo publish` succeeds, add this above the "From source" section:
-
-```markdown
-From [crates.io](https://crates.io):
-
-```sh
-cargo install grrs
+- Move `tests` into `grrs`.
+- Run `cargo add --dev assert_cmd predicates` if you haven't already.
+- Check that the name in `cargo_bin("...")` matches your binary name.
