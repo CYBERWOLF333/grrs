@@ -1,5 +1,5 @@
 [package]
-name = "grrs"
+name = "xul_grrs"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"          # NEW: edition 2024 needs this; without it, users on older toolchains get confusing errors
