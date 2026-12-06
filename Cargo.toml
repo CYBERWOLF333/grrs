@@ -1,6 +1,6 @@
 [package]
 name = "xul_grrs"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.85"          # NEW: edition 2024 needs this; without it, users on older toolchains get confusing errors
 authors = ["XUL <ademolamofeoluwa483@gmail.com>"]
@@ -23,3 +23,7 @@ log = "0.4.35"
 [lib]
 name = "grrs"
 path = "src/lib.rs"
+
+[[bin]]
+name = "grrs"
+path = "src/main.rs"
